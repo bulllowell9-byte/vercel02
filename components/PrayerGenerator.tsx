@@ -5,14 +5,56 @@ import { Sparkles } from "lucide-react";
 import { prayers, type PrayerEmotion } from "@/data/prayers";
 import { PrayerCard } from "@/components/PrayerCard";
 
+type GeneratedPrayer = {
+  prayer: string;
+  verse: string;
+  reference: string;
+  encouragement: string;
+};
+
 export function PrayerGenerator() {
   const [emotion, setEmotion] = useState<PrayerEmotion>("anxiety");
-  const [generatedEmotion, setGeneratedEmotion] = useState<PrayerEmotion | null>(null);
+  const [generatedPrayer, setGeneratedPrayer] = useState<GeneratedPrayer | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const selected = useMemo(
-    () => prayers.find((entry) => entry.emotion === (generatedEmotion ?? emotion)) ?? prayers[0],
-    [emotion, generatedEmotion],
-  );
+  const selected = useMemo(() => prayers.find((entry) => entry.emotion === emotion) ?? prayers[0], [emotion]);
+
+  async function generatePrayer() {
+    setIsGenerating(true);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/prayer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ emotion }),
+      });
+
+      const data = (await response.json()) as Partial<GeneratedPrayer> & { error?: string };
+
+      if (!response.ok || !data.prayer || !data.verse || !data.reference || !data.encouragement) {
+        throw new Error(data.error ?? "Prayer generation failed.");
+      }
+
+      setGeneratedPrayer({
+        prayer: data.prayer,
+        verse: data.verse,
+        reference: data.reference,
+        encouragement: data.encouragement,
+      });
+    } catch {
+      setError("We could not generate a new prayer right now. Please try again in a moment.");
+      setGeneratedPrayer({
+        prayer: selected.prayer,
+        verse: selected.verse,
+        reference: selected.reference,
+        encouragement: selected.encouragement,
+      });
+    } finally {
+      setIsGenerating(false);
+    }
+  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
@@ -34,22 +76,24 @@ export function PrayerGenerator() {
         </select>
         <button
           type="button"
-          onClick={() => setGeneratedEmotion(emotion)}
-          className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper transition duration-300 hover:-translate-y-0.5 hover:bg-black hover:shadow-soft"
+          onClick={generatePrayer}
+          disabled={isGenerating}
+          className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper transition duration-300 hover:-translate-y-0.5 hover:bg-black hover:shadow-soft disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
         >
           <Sparkles aria-hidden="true" size={16} />
-          Generate prayer
+          {isGenerating ? "Generating..." : "Generate prayer"}
         </button>
         <p className="mt-4 text-sm leading-6 text-slate">
-          Local sample content only. No accounts, tracking, or API calls.
+          Powered by OpenAI when configured, with local devotional content as a graceful fallback.
         </p>
+        {error ? <p className="mt-3 text-sm leading-6 text-red-700">{error}</p> : null}
       </div>
-      {generatedEmotion ? (
+      {generatedPrayer ? (
         <PrayerCard
-          prayer={selected.prayer}
-          verse={selected.verse}
-          reference={selected.reference}
-          encouragement={selected.encouragement}
+          prayer={generatedPrayer.prayer}
+          verse={generatedPrayer.verse}
+          reference={generatedPrayer.reference}
+          encouragement={generatedPrayer.encouragement}
         />
       ) : (
         <div className="rounded-lg border border-dashed border-ink/[0.15] bg-paper/80 p-6 text-center shadow-soft sm:p-10">
