@@ -22,7 +22,7 @@ export function VerseFinder() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Try loneliness, fear, sadness, or hope"
+          placeholder="Try stress, loneliness, fear, sadness, or hope"
           aria-label="Search Bible verses by topic"
           className="h-14 w-full rounded-full border border-ink/10 bg-paper pl-12 pr-5 text-base text-ink shadow-soft outline-none transition placeholder:text-soft focus:border-ink/40"
         />
@@ -34,7 +34,7 @@ export function VerseFinder() {
           ))
         ) : (
           <div className="rounded-lg border border-dashed border-ink/[0.15] bg-mist p-6 text-sm leading-6 text-slate sm:col-span-2">
-            Search a feeling to see related verses. Supported topics: loneliness, fear, sadness, and hope.
+            Search a feeling to see related verses. Supported topics: stress, loneliness, fear, sadness, and hope.
           </div>
         )}
       </div>

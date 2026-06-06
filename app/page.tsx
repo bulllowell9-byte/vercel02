@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BlogCard } from "@/components/BlogCard";
 import { CTASection } from "@/components/CTASection";
+import { FAQSection } from "@/components/FAQSection";
 import { PrayerGenerator } from "@/components/PrayerGenerator";
 import { VerseFinder } from "@/components/VerseFinder";
 import { blogPosts } from "@/data/blog";
@@ -75,10 +76,10 @@ export default function Home() {
                 Generate a prayer
               </Link>
               <Link
-                href="#routine"
+                href="/christian-encouragement"
                 className="inline-flex min-h-12 items-center rounded-full border border-ink/10 bg-paper/70 px-8 text-sm font-medium text-ink backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-ink/20 hover:bg-paper"
               >
-                Build a quiet rhythm
+                Read encouragement
               </Link>
             </div>
             <div className="mx-auto mt-12 grid max-w-xl grid-cols-3 gap-3 border-y border-ink/10 py-5 text-left lg:mx-0">
@@ -221,13 +222,25 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bg-ink px-5 py-20 text-paper sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-sm uppercase tracking-[0.22em] text-paper/[0.55]">A quiet reminder</p>
+          <blockquote className="mt-6 font-serif text-4xl leading-tight sm:text-6xl">
+            &quot;Peace can begin with one honest prayer and one gentle step.&quot;
+          </blockquote>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-paper/70">
+            Stillwater is built for the small sacred moments that fit inside real life: a morning pause, a verse between responsibilities, and a prayer before sleep.
+          </p>
+        </div>
+      </section>
+
       <section className="bg-paper px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
             <p className="text-sm uppercase tracking-[0.2em] text-soft">Popular guides</p>
             <h2 className="mt-4 font-serif text-5xl leading-tight text-ink sm:text-6xl">Helpful prayers and Bible verse guides.</h2>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {internalLinks.map((link) => (
               <Link
                 key={link.href}
@@ -290,20 +303,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-sm uppercase tracking-[0.2em] text-soft">FAQ</p>
-          <h2 className="mt-4 font-serif text-5xl leading-tight text-ink sm:text-6xl">Questions about prayer, peace, and encouragement.</h2>
-          <div className="mt-10 divide-y divide-ink/10 rounded-lg border border-ink/[0.08] bg-paper shadow-soft">
-            {faqItems.map((item) => (
-              <div key={item.question} className="p-6 sm:p-8">
-                <h3 className="font-serif text-2xl leading-tight text-ink">{item.question}</h3>
-                <p className="mt-4 text-base leading-8 text-slate">{item.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FAQSection items={faqItems} title="Questions about prayer, peace, and encouragement." />
 
       <CTASection />
     </main>

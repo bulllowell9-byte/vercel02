@@ -3,6 +3,7 @@ export const targetKeywords = [
   "morning prayer",
   "Bible verses for stress",
   "Christian encouragement",
+  "prayer for family",
   "prayer before sleep",
   "peaceful Christian lifestyle",
 ];
@@ -32,23 +33,33 @@ export const faqItems = [
 
 export const internalLinks = [
   {
-    href: "/blog/morning-prayer-for-anxiety",
-    label: "Morning Prayer for Anxiety",
-    description: "A gentle prayer for anxiety when the day begins with a heavy mind.",
+    href: "/prayer-for-anxiety",
+    label: "Prayer for Anxiety",
+    description: "A gentle prayer for anxiety when your mind feels loud.",
   },
   {
-    href: "/blog/prayer-before-sleep",
+    href: "/prayer-before-sleep",
     label: "Prayer Before Sleep",
     description: "A peaceful prayer before sleep for releasing the day to God.",
   },
   {
-    href: "/blog/bible-verses-for-stress",
+    href: "/bible-verses-for-stress",
     label: "Bible Verses for Stress",
     description: "Scripture for stress, overwhelm, and emotional rest.",
   },
   {
-    href: "/blog/christian-morning-routine",
+    href: "/christian-morning-routine",
     label: "Christian Morning Routine",
     description: "A simple morning prayer rhythm with gratitude, Scripture, and journaling.",
+  },
+  {
+    href: "/prayer-for-family",
+    label: "Prayer for Family",
+    description: "A warm prayer for patience, peace, forgiveness, and love at home.",
+  },
+  {
+    href: "/christian-encouragement",
+    label: "Christian Encouragement",
+    description: "Hope-filled reminders for difficult days and ordinary faith.",
   },
 ];

@@ -1,4 +1,4 @@
-export type VerseTopic = "loneliness" | "fear" | "sadness" | "hope";
+export type VerseTopic = "loneliness" | "fear" | "sadness" | "hope" | "stress";
 
 export type VerseEntry = {
   topic: VerseTopic;
@@ -43,5 +43,17 @@ export const verses: VerseEntry[] = [
     verse: "Let us hold unswervingly to the hope we profess, for he who promised is faithful.",
     reference: "Hebrews 10:23",
     note: "The promise is steadier than the feeling.",
+  },
+  {
+    topic: "stress",
+    verse: "Come to me, all you who are weary and burdened, and I will give you rest.",
+    reference: "Matthew 11:28",
+    note: "Jesus meets weariness with welcome, not shame.",
+  },
+  {
+    topic: "stress",
+    verse: "Cast all your anxiety on him because he cares for you.",
+    reference: "1 Peter 5:7",
+    note: "Stress can become a prayer when you place it honestly in God's hands.",
   },
 ];
